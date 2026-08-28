@@ -68,7 +68,7 @@ const store = MongoStore.create({
 });
 
 // if any error
-store.on("error", ()=>{
+store.on("error", (err)=>{
     console.log("Eroor in Mongo Store",err);
     
 });

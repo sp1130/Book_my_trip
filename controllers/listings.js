@@ -22,7 +22,7 @@ module.exports.showListing = async (req, res) => {
                 path: "author",
             }
         });
-    res.render("Listings/show.ejs", { listing });
+    res.render("listings/show.ejs", { listing });
 };
 
 
