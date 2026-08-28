@@ -1,0 +1,44 @@
+npm init -y
+
+npm i express
+
+npm i ejs 
+
+npm  i mongoose
+
+create app.js   & start >>> nodemon app.js
+
+create models/listing.js
+
+
+
+then create views\listing\index.ejs   ---and set path for index .ejs in  ----  app.js     // GET Req
+   
+create show.ejs     to display listings
+  
+create listing/new    to get Form for new Listings    -- after sumbit click u will go to  NEW Create Route .  // POST Req 
+
+
+
+npm i method override  /// for GET Req into   POST req .
+
+create edit.ejs         and              update.ejs          route .
+
+
+NOW create DELETE route 
+
+----------------------------------------------css started ---------------------
+npm i ejs-mate  //  to install ejs mate .
+
+
+create flashe.js  // allows you to show flash meg or top alert!
+
+
+
+
+
+
+
+
+
+

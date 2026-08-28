@@ -1,0 +1,122 @@
+<% layout("/layouts/boilerplate") %>
+
+    <body>
+        <br>
+        <h3>Edit Villa Details</h3>
+
+        <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" class="needs-validation" novalidate enctype="multipart/form-data">
+
+            <div class="md-3">
+                <label for="title" class="form-label">Name of Property</label>
+                <input id="title" name="listing[title]" value="<%= listing.title %>" type="text" class="form-input"
+                    required>
+
+                <div class="invalid-feedback">
+                    Property name is required.
+                </div>
+            </div>
+
+            <div class="md-3">
+                <label for="description" class="form-label">Description of Property</label>
+                <textarea id="description" name="listing[description]" class="form-input"
+                    required><%= listing.description %></textarea>
+
+                <div class="invalid-feedback">
+                    Property description is required.
+                </div>
+            </div>
+
+            <!-- image Upload -->
+
+            <div class="md-3">
+                <label for="image" class="form-label">Upload New Image</label>
+                <input id="image" name="listing[image]" type="file" class="form-input">
+
+                <!-- <div class="invalid-feedback">
+                    Property image URL is required.
+                </div> -->
+            </div>
+
+            <!-- End -->
+
+            <div class="md-3">
+                <label for="price" class="form-label">Price per Night</label>
+                <input id="price" name="listing[price]" value="<%= listing.price %>" type="number" class="form-input"
+                    required>
+
+                <div class="invalid-feedback">
+                    Price per night is required.
+                </div>
+            </div>
+
+            <div class="location-city-row">
+
+                <div class="md-3">
+                    <label for="location" class="form-label">Address of Property</label>
+                    <input id="location" name="listing[location]" value="<%= listing.location %>" type="text"
+                        class="form-input" required>
+
+                    <div class="invalid-feedback">
+                        Property address is required.
+                    </div>
+                </div>
+
+                <div class="md-3">
+                    <label for="city" class="form-label">City</label>
+                    <input id="city" name="listing[city]" value="<%= listing.city %>" type="text" class="form-input"
+                        required>
+
+                    <div class="invalid-feedback">
+                        City is required.
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="md-3 form-check mt-3">
+
+                <input class="form-check-input" type="checkbox" id="terms" required>
+
+                <label class="form-check-label" for="terms">
+                    I agree to the Terms and Conditions
+                </label>
+
+                <div class="invalid-feedback">
+                    You must agree to the Terms and Conditions before editing.
+                </div>
+
+            </div>
+            <br>
+            <div class="md-3">
+                <button type="submit" class="btn btn-dark">
+                    Edit Property
+                </button>
+            </div>
+
+        </form>
+
+
+        <!-- Bootstrap Form Validation -->
+        <script>
+            (() => {
+                'use strict'
+
+                const forms = document.querySelectorAll('.needs-validation')
+
+                Array.from(forms).forEach(form => {
+                    form.addEventListener('submit', event => {
+
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+
+                        form.classList.add('was-validated')
+
+                    }, false)
+                })
+            })()
+        </script>
+
+    </body>

@@ -1,0 +1,618 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+    <body>
+        <!-- navbar 2  -->
+        <style>
+            /* =========================================
+   MAIN FILTER + TAX ROW
+========================================= */
+
+            .flex {
+                display: flex;
+                align-items: center;
+                gap: 5rem;
+                /* Space between filters and toggle */
+                width: 100%;
+                margin-top: 15px;
+                margin-bottom: 20px;
+            }
+
+
+            /* =========================================
+   FILTER WRAPPER
+========================================= */
+
+            .filter-wrapper {
+                position: relative;
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                align-items: center;
+            }
+
+
+            /* =========================================
+   FILTERS SCROLL AREA
+========================================= */
+
+            #filters {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+
+                width: 100%;
+                min-width: 0;
+
+                overflow-x: auto;
+                overflow-y: hidden;
+
+                white-space: nowrap;
+
+                padding: 8px 45px;
+
+                border: 1px solid #FF385C;
+                border-radius: 20px;
+
+                scroll-behavior: smooth;
+
+                scrollbar-width: none;
+            }
+
+
+            /* Hide scrollbar Chrome / Edge / Safari */
+
+            #filters::-webkit-scrollbar {
+                display: none;
+            }
+
+
+            /* =========================================
+   INDIVIDUAL FILTER
+========================================= */
+
+            .filter {
+                flex: 0 0 auto;
+
+                min-width: 75px;
+
+                text-align: center;
+
+                padding: 7px 10px;
+
+                border: 1px solid transparent;
+                border-radius: 15px;
+
+                color: #555;
+
+                opacity: 0.8;
+
+                transition: all 0.25s ease;
+            }
+
+
+            /* Filter icon */
+
+            .filter i {
+                font-size: 21px;
+                margin-bottom: 4px;
+            }
+
+
+            /* Filter text */
+
+            .filter p {
+                margin: 0;
+
+                font-size: 13px;
+                font-weight: 500;
+            }
+
+
+            /* =========================================
+   FILTER HOVER
+========================================= */
+
+            .filter:hover {
+                opacity: 1;
+
+                cursor: pointer;
+
+                color: #FF385C;
+
+                border-color: #FF385C;
+
+                transform: scale(1.08);
+
+                box-shadow: 0 3px 10px rgba(255, 56, 92, 0.15);
+            }
+
+
+            /* =========================================
+   LEFT / RIGHT ARROWS
+========================================= */
+
+            .filter-arrow {
+                position: absolute;
+
+                top: 50%;
+                transform: translateY(-50%);
+
+                z-index: 5;
+
+                width: 36px;
+                height: 36px;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                border-radius: 50%;
+
+                border: 1px solid #ddd;
+
+                background: white;
+                color: #333;
+
+                cursor: pointer;
+
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+                transition: all 0.2s ease;
+            }
+
+
+            /* Arrow hover */
+
+            .filter-arrow:hover {
+                background: #FF385C;
+
+                color: white;
+
+                border-color: #FF385C;
+
+                transform: translateY(-50%) scale(1.08);
+            }
+
+
+            /* Left arrow */
+
+            .filter-arrow-left {
+                left: 5px;
+            }
+
+
+            /* Right arrow */
+
+            .filter-arrow-right {
+                right: 5px;
+            }
+
+
+            /* =========================================
+   TAX SWITCH - RIGHT SIDE
+========================================= */
+
+            .tax-switch-container {
+                flex: 0 0 auto;
+
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+            }
+
+
+            /* Toggle + label inside ONE border */
+
+            .tax-switch {
+                display: flex;
+
+                flex-direction: row-reverse;
+                /* Toggle RIGHT, text LEFT */
+
+                align-items: center;
+
+                gap: 10px;
+
+                padding: 8px 14px;
+
+                margin: 0;
+
+                border: 1px solid #FF385C;
+
+                border-radius: 30px;
+
+                background: #fff;
+
+                box-shadow: 0 2px 8px rgba(255, 56, 92, 0.12);
+
+                transition: all 0.25s ease;
+            }
+
+
+            /* =========================================
+   TAX LABEL
+========================================= */
+
+            .tax-switch .form-check-label {
+                margin: 0;
+
+                font-size: 14px;
+
+                font-weight: 500;
+
+                color: #333;
+
+                cursor: pointer;
+
+                white-space: nowrap;
+            }
+
+
+            /* =========================================
+   BOOTSTRAP TOGGLE
+========================================= */
+
+            .tax-switch .form-check-input {
+                width: 42px;
+                height: 23px;
+
+                margin: 0;
+
+                cursor: pointer;
+
+                box-shadow: none;
+
+                flex-shrink: 0;
+            }
+
+
+            /* Toggle OFF */
+
+            .tax-switch .form-check-input:not(:checked) {
+                border-color: #aaa;
+            }
+
+
+            /* Toggle ON */
+
+            .tax-switch .form-check-input:checked {
+                background-color: #FF385C;
+
+                border-color: #FF385C;
+            }
+
+
+            /* =========================================
+   TAX SWITCH HOVER
+========================================= */
+
+            .tax-switch:hover {
+                border-color: #FF385C;
+
+                box-shadow:
+                    0 4px 12px rgba(255, 56, 92, 0.20);
+
+                transform: translateY(-1px);
+            }
+
+
+            /* =========================================
+   TAX INFORMATION
+========================================= */
+
+            .tax-info {
+                display: none;
+            }
+
+
+            /* =========================================
+   TABLET
+========================================= */
+
+            @media (max-width: 992px) {
+
+                .flex {
+                    gap: 2rem;
+                }
+
+                #filters {
+                    gap: 15px;
+
+                    padding-left: 42px;
+                    padding-right: 42px;
+                }
+
+                .filter {
+                    min-width: 70px;
+                }
+
+                .filter i {
+                    font-size: 20px;
+                }
+
+                .filter p {
+                    font-size: 12px;
+                }
+
+                .tax-switch {
+                    padding: 7px 12px;
+                }
+
+                .tax-switch .form-check-label {
+                    font-size: 13px;
+                }
+            }
+
+
+            /* =========================================
+   MOBILE
+========================================= */
+
+            @media (max-width: 576px) {
+
+                .flex {
+                    gap: 1rem;
+                }
+
+                .filter-wrapper {
+                    flex: 1;
+                }
+
+                #filters {
+                    gap: 10px;
+
+                    padding: 7px 40px;
+
+                    border-radius: 18px;
+                }
+
+                .filter {
+                    min-width: 65px;
+
+                    padding: 6px 7px;
+                }
+
+                .filter i {
+                    font-size: 18px;
+                }
+
+                .filter p {
+                    font-size: 11px;
+                }
+
+                .filter-arrow {
+                    width: 30px;
+                    height: 30px;
+
+                    font-size: 11px;
+                }
+
+                .filter-arrow-left {
+                    left: 4px;
+                }
+
+                .filter-arrow-right {
+                    right: 4px;
+                }
+
+                .tax-switch {
+                    gap: 7px;
+
+                    padding: 6px 9px;
+                }
+
+                .tax-switch .form-check-label {
+                    font-size: 11px;
+                }
+
+                .tax-switch .form-check-input {
+                    width: 35px;
+                    height: 20px;
+                }
+            }
+
+
+            .filter-main-row {
+                display: flex;
+                width: 100%;
+
+            }
+
+            .tax-switch-container {
+                margin-left: 2rem;
+                display: flex;
+                align-items: center;
+            }
+        </style>
+
+        <!-- css end -->
+
+
+        <div class="filter-main-row">
+
+
+
+
+            <!-- FILTER WRAPPER -->
+            <div class="filter-wrapper">
+
+                <!-- Left Arrow -->
+                <button class="filter-arrow filter-arrow-left" id="filterLeft">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <!-- ONLY THIS AREA SCROLLS -->
+                <div id="filters">
+
+                    <div class="filter">
+                        <div><i class="fa-solid fa-fire"></i></div>
+                        <p>Trending</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-solid fa-bed"></i></div>
+                        <p>Rooms</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-solid fa-house"></i></div>
+                        <p>Villas</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-regular fa-camera"></i></div>
+                        <p>Iconic Places</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-regular fa-house"></i></div>
+                        <p>Bungalows</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-solid fa-umbrella-beach"></i></div>
+                        <p>Beach</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-solid fa-bed"></i></div>
+                        <p>Cottage</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-solid fa-d"></i></div>
+                        <p>Deluxe</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-solid fa-water-ladder"></i></div>
+                        <p>With Pool</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-solid fa-mound"></i></div>
+                        <p>Hill Stay</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-solid fa-water"></i></div>
+                        <p>Water Front</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-solid fa-mountain"></i></div>
+                        <p>Mountain Views</p>
+                    </div>
+
+                    <div class="filter">
+                        <div><i class="fa-solid fa-mug-hot"></i></div>
+                        <p>Premium</p>
+                    </div>
+
+                </div>
+
+                <!-- Right Arrow -->
+                <button class="filter-arrow filter-arrow-right" id="filterRight">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- TAX TOGGLE -->
+            <div class="tax-switch-container">
+                <div class="form-check form-switch tax-switch">
+
+                    <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+
+                    <label class="form-check-label" for="flexSwitchCheckDefault">
+                        Include Taxes
+                    </label>
+
+                </div>
+            </div>
+
+
+        </div>
+
+
+
+        <!-- end navbar 2 -->
+
+        <div class="row row-cols-lg-3  row-cols-md-2   row-cols-sm-3 mt-3">
+
+            <% for (let listing of allListings) { %>
+                <a href="/listings/<%= listing._id %>" class="listing-link">
+                    <div class="card col">
+                        <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image"
+                            style="height: 20rem;">
+                        <!-- img over text -->
+                        <div class="card-img-overlay">
+                            @10% Discount
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                <b>
+                                    <%= listing.title %><br>
+                                </b>
+                                &#8377;<%= listing.price %> / Per room night on CP Plan
+                                    <i class="tax-info"> &nbsp; &nbsp;+18% GST</i>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <% } %>
+        </div>
+
+
+
+        <!-- Javascript for this page -->
+
+        <script>
+            let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+            taxSwitch.addEventListener("click", () => {
+                let taxInfo = document.getElementsByClassName("tax-info");
+                for (let info of taxInfo) {
+
+                    if (info.style.display != "inline") {
+                        info.style.display = "inline";
+                    } else {
+                        info.style.display = "none";
+                    }
+
+                }
+            });
+
+
+
+
+            const filters = document.getElementById("filters");
+
+            const leftBtn = document.getElementById("filterLeft");
+
+            const rightBtn = document.getElementById("filterRight");
+
+
+            rightBtn.addEventListener("click", () => {
+
+                filters.scrollBy({
+                    left: 250,
+                    behavior: "smooth"
+                });
+
+            });
+
+
+            leftBtn.addEventListener("click", () => {
+
+                filters.scrollBy({
+                    left: -250,
+                    behavior: "smooth"
+                });
+
+            });
+
+        </script>
+
+
+    </body>

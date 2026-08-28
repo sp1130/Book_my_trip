@@ -1,0 +1,223 @@
+<% layout("/layouts/boilerplate") %>
+
+    <body>
+        <div class="show-page">
+
+            <br>
+            <!--  PROPERTY CARD-->
+
+            <div class="show-card">
+
+                <!-- Image -->
+
+                <div class="show-image-wrapper">
+
+                    <img src="<%= listing.image.url %>" class="show-img" alt="<%= listing.title %>">
+
+                </div>
+
+                <!-- Details -->
+
+                <div class="show-content">
+
+                    <h2 class="show-title">
+                        <%= listing.title %>
+                    </h2>
+
+                    <p class="show-description">
+
+                        <% if (listing.owner) { %>
+                            <i class="property-owner">
+                                Owner Name :- <%= listing.owner.username %>
+                            </i>
+                            <% } %>
+                                <br>
+                                <%= listing.description %>
+
+                    </p>
+
+                    <div class="show-info">
+
+                        <div class="show-info-item">
+                            <span class="show-label">Price per Night</span>
+                            <span class="show-value price">
+                                &#8377;<%= listing.price %>
+                            </span>
+                        </div>
+
+                        <div class="show-info-item">
+                            <span class="show-label">Location</span>
+                            <span class="show-value">
+                                <%= listing.location %>
+                            </span>
+                        </div>
+
+                        <div class="show-info-item">
+                            <span class="show-label">City</span>
+                            <span class="show-value">
+                                <%= listing.city %>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+
+
+
+
+                    <!-- condition for owner can visisble with btns  -->
+                    <% if (currUser && listing.owner && currUser._id.equals(listing.owner._id)) { %>
+                        <div class="show-actions">
+                            <a href="/listings/<%= listing._id %>/edit" class="show-edit-btn">
+                                Edit Property
+                            </a>
+                            <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+                                <button type="submit" class="show-delete-btn">
+                                    Delete Property
+                                </button>
+                            </form>
+                            <% } %>
+                        </div>
+
+                </div>
+
+            </div>
+
+            <!-- REVIEW SECTION -->
+
+            <div class="Review-card">
+
+                <h3 class="review-main-heading">
+                    Guest Reviews
+                </h3>
+
+
+
+                <!-- Review Form -->
+                <% if(currUser) { %>
+
+                    <div class="review-form-card">
+
+                        <h4 class="review-heading">
+                            Share Your Experience
+                        </h4>
+
+                        <form action="/listings/<%= listing._id %>/reviews" method="POST">
+
+                            <div class="review-field">
+
+                                <label for="rating">
+                                    Rating
+                                </label>
+
+                                <input type="range" min="1" max="5" value="5" id="rating" name="review[rating]"
+                                    required>
+
+                                <div class="rating-scale">
+
+                                    <span>⭐1</span>
+                                    <span>⭐2</span>
+                                    <span>⭐3</span>
+                                    <span>⭐4</span>
+                                    <span>⭐5</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="review-field">
+
+                                <label for="comment">
+                                    Comment
+                                </label>
+
+                                <textarea id="comment" name="review[comment]" placeholder="Share your experience..."
+                                    required></textarea>
+
+                            </div>
+
+                            <button class="review-submit-btn" type="submit">
+
+                                Post Review
+
+                            </button>
+
+                        </form>
+                        <% } %>
+
+                    </div>
+
+                    <!-- All Reviews -->
+
+                    <h3 class="review-main-heading">
+                        Guest Reviews (<%= listing.reviews.length %>)
+                    </h3>
+
+
+                    <div class="reviews-grid">
+
+                        <% for(review of listing.reviews){ %>
+
+                            <div class="single-review-card">
+
+                                <div class="review-stars">
+                                    <% for(let i=1;i<=5;i++){ %>
+
+                                        <% if(i <=review.rating){ %>
+                                            ⭐
+                                            <% } else { %>
+                                                ☆
+                                                <% } %>
+
+                                                    <% } %>
+                                </div>
+                                <!-- Display reviewver's name -->
+                                <h5>
+                                    <i>
+                                        <% if (review.author) { %>
+                                            @<%= review.author.username %>
+                                                <% } else { %>
+                                                    @Unknown
+                                                    <% } %>
+                                    </i>
+                                </h5>
+
+                                <!-- end -->
+
+                                <p class="review-text">
+                                    <%= review.comment %>
+                                </p>
+
+                                <div class="review-footer">
+                                    <!-- only owner can deleted -->
+                                     <% if (currUser && review.author && review.author._id.equals(currUser._id)) { %>
+                                        <form
+                                            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                                            method="POST">
+
+                                            <button class="review-delete-btn">
+                                                <i class="fa-solid fa-trash"></i>
+                                                Delete
+                                            </button>
+
+                                        </form>
+                                        <% } %>
+
+
+                                            <!-- END  -->
+
+                                </div>
+                                        <br>
+
+                            </div>
+
+                            <% } %>
+
+                    </div>
+
+            </div>
+
+        </div>
+
+    </body>
