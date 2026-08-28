@@ -56,7 +56,6 @@ app.use(express.static(path.join(__dirname, "/public")));// USE static file ....
 
 
 
-
 //connect -mongo
 const store = MongoStore.create({
     mongoUrl: dbUrl,
@@ -80,7 +79,7 @@ const sessionOptions = {
     store,
     secret: process.env.SECRET,
     resave: false,
-    saveUnintialized: false,
+    saveUninitialized: false,
     cookie: {
         expires: Date.now() + 1 * 24 * 60 * 60 * 1000,  // 1 day last cokkies 
         maxAge: 1 * 24 * 60 * 60 * 1000,
@@ -114,6 +113,10 @@ app.use((req, res, next) => {
     res.locals.error = req.flash("error");
     res.locals.currUser = req.user;
     next();
+});
+
+app.get("/", (req, res) => {
+    res.redirect("/listings");
 });
 
 
